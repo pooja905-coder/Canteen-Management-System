@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Error')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: flash}"></div>
+<div class="panel"><h1>That did not work</h1>
+<p th:text="${message != null and message != 'No message available'} ? ${message} : 'Check the address or try again.'"></p>
+<a class="btn btn-primary" th:href="@{/}">Go home</a></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Food item')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: flash}"></div>
+<form class="auth panel" th:action="@{/admin/foods/save}" method="post">
+  <h1 th:text="${food.id == null} ? 'Add item' : 'Edit item'"></h1>
+  <input type="hidden" name="id" th:value="${food.id}">
+  <label class="form-label">Name</label><input name="name" th:value="${food.name}" class="form-control mb-2" maxlength="100" required>
+  <label class="form-label">Price (₹)</label><input name="price" type="number" step="0.01" min="1" th:value="${food.price}" class="form-control mb-2" required>
+  <label class="form-label">Category</label><select name="categoryId" class="form-select mb-2" required>
+    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${food.category != null and food.category.id == c.id}"></option></select>
+  <label class="form-label">Emoji icon</label><input name="icon" th:value="${food.icon}" class="form-control mb-2" maxlength="8">
+  <label class="form-label">Description</label><input name="description" th:value="${food.description}" class="form-control mb-2" maxlength="200">
+  <label class="form-check mb-3"><input type="checkbox" class="form-check-input" name="available" value="true" th:checked="${food.available}"> Available</label>
+  <button class="btn btn-primary">Save item</button>
+</form>
+</main>
+</body>
+</html>

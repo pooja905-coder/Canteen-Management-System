@@ -1,0 +1,10 @@
+:root{--leaf:#14553b;--turmeric:#f4b400;--bg:#f2f6f1;--ink:#17241e}
+body{background:var(--bg);color:var(--ink);font-family:'Nunito Sans',system-ui,sans-serif}
+h1,h2,h3,.navbar-brand{font-family:'Baloo 2',system-ui,sans-serif}
+.navbar{background:var(--leaf);border-bottom:5px solid var(--turmeric)}
+.btn-primary{--bs-btn-bg:var(--leaf);--bs-btn-border-color:var(--leaf);--bs-btn-hover-bg:#0d3c29;--bs-btn-hover-border-color:#0d3c29;--bs-btn-active-bg:#0d3c29}
+.panel{background:#fff;border:1px solid #d9e4da;border-radius:14px;padding:1.25rem}
+.dish{border-top:4px solid var(--turmeric)}
+.dish .icon{font-size:2.8rem}
+.price{font:700 1.4rem 'Baloo 2',sans-serif;color:var(--leaf)}
+.auth{max-width:420px;margin:auto}

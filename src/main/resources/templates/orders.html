@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('My orders')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: flash}"></div>
+<h1>My orders</h1>
+<p><a th:href="@{/orders}">Refresh status</a></p>
+<p th:if="${#lists.isEmpty(orders)}">No orders yet.</p>
+<div class="panel mb-3" th:each="o : ${orders}">
+  <div class="d-flex justify-content-between"><h3 class="h5" th:text="'Order #' + ${o.id}"></h3><span class="badge text-bg-warning align-self-start" th:text="${o.status}"></span></div>
+  <small th:text="${#temporals.format(o.createdAt, 'dd MMM yyyy, hh:mm a')}"></small>
+  <div th:each="i : ${o.items}" th:text="${i.quantity} + ' × ' + ${i.foodName} + ' (₹' + ${i.price} + ')'"></div>
+  <strong th:text="'Total: ₹' + ${o.total}"></strong>
+</div>
+</main>
+</body>
+</html>

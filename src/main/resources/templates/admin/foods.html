@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Food items')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: flash}"></div>
+<div class="d-flex justify-content-between mb-3"><h1>Food items</h1><a class="btn btn-primary align-self-center" th:href="@{/admin/foods/form}">Add item</a></div>
+<form class="mb-3" method="get"><input name="q" th:value="${q}" class="form-control" placeholder="Search by name, then press Enter" aria-label="Search"></form>
+<div class="panel table-responsive"><table class="table align-middle">
+  <tr><th>Item</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+  <tr th:each="f : ${foods}">
+    <td th:text="${f.icon} + ' ' + ${f.name}"></td><td th:text="${f.category.name}"></td><td th:text="'₹' + ${f.price}"></td>
+    <td th:text="${f.available} ? 'Available' : 'Sold out'"></td>
+    <td class="d-flex gap-2"><a class="btn btn-sm btn-outline-primary" th:href="@{/admin/foods/form(id=${f.id})}">Edit</a>
+      <form th:action="@{/admin/foods/delete}" method="post" data-confirm="Delete this item?"><input type="hidden" name="id" th:value="${f.id}"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td>
+  </tr>
+</table></div>
+</main>
+</body>
+</html>

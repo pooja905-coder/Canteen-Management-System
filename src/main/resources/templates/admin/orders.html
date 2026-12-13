@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('All orders')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: flash}"></div>
+<h1>All orders</h1>
+<p th:if="${#lists.isEmpty(orders)}">No orders yet.</p>
+<div class="panel mb-3" th:each="o : ${orders}">
+  <h3 class="h5" th:text="'#' + ${o.id} + ', ' + ${o.user.name} + ' (' + ${o.user.email} + ')'"></h3>
+  <small th:text="${#temporals.format(o.createdAt, 'dd MMM yyyy, hh:mm a')}"></small>
+  <div th:each="i : ${o.items}" th:text="${i.quantity} + ' × ' + ${i.foodName}"></div>
+  <strong th:text="'₹' + ${o.total}"></strong>
+  <form th:action="@{/admin/orders/status}" method="post" class="d-flex gap-2 mt-2">
+    <input type="hidden" name="id" th:value="${o.id}">
+    <select name="status" class="form-select w-auto" aria-label="Order status"><option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == o.status}"></option></select>
+    <button class="btn btn-primary" th:disabled="${o.status.name() == 'COMPLETED' or o.status.name() == 'CANCELLED'}">Update status</button>
+  </form>
+</div>
+</main>
+</body>
+</html>

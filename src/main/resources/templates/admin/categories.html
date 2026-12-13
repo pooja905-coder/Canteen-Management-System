@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Categories')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: flash}"></div>
+<h1>Categories</h1>
+<div class="panel">
+  <form th:action="@{/admin/categories/save}" method="post" class="d-flex gap-2 mb-4"><input name="name" class="form-control" placeholder="New category" maxlength="60" required><button class="btn btn-primary">Add</button></form>
+  <div class="d-flex gap-2 mb-2" th:each="c : ${categories}">
+    <form th:action="@{/admin/categories/save}" method="post" class="d-flex gap-2 flex-grow-1"><input type="hidden" name="id" th:value="${c.id}"><input name="name" th:value="${c.name}" class="form-control" maxlength="60" required><button class="btn btn-outline-primary">Rename</button></form>
+    <form th:action="@{/admin/categories/delete}" method="post" data-confirm="Delete this category?"><input type="hidden" name="id" th:value="${c.id}"><button class="btn btn-outline-danger">Delete</button></form>
+  </div>
+</div>
+</main>
+</body>
+</html>

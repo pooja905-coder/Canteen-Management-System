@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Menu')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: flash}"></div>
+<h1>What would you like today?</h1>
+<form class="row g-2 mb-4" method="get" th:action="@{/menu}">
+  <div class="col-md-6"><input name="q" th:value="${q}" class="form-control" placeholder="Search food" aria-label="Search food"></div>
+  <div class="col-8 col-md-4"><select name="category" class="form-select" aria-label="Category">
+    <option value="0">All categories</option>
+    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${c.id == category}"></option>
+  </select></div>
+  <div class="col-4 col-md-2"><button class="btn btn-primary w-100">Search</button></div>
+</form>
+<p th:if="${#lists.isEmpty(foods)}">No items match. Try another word or choose All categories.</p>
+<div class="row g-3">
+  <div class="col-sm-6 col-lg-3" th:each="f : ${foods}">
+    <div class="panel dish h-100 d-flex flex-column">
+      <div class="icon" th:text="${f.icon}"></div>
+      <h3 class="h5 mb-0" th:text="${f.name}"></h3>
+      <small class="text-muted" th:text="${f.category.name}"></small>
+      <p class="small mt-2" th:text="${f.description}"></p>
+      <div class="price mt-auto" th:text="'₹' + ${f.price}"></div>
+      <form th:action="@{/cart/add}" method="post">
+        <input type="hidden" name="foodId" th:value="${f.id}">
+        <button class="btn btn-primary w-100" th:disabled="${!f.available}" th:text="${f.available} ? 'Add to cart' : 'Sold out'"></button>
+      </form>
+    </div>
+  </div>
+</div>
+</main>
+</body>
+</html>

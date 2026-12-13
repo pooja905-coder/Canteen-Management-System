@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Cart')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<div th:replace="~{fragments :: flash}"></div>
+<h1>Your cart</h1>
+<p th:if="${#lists.isEmpty(items)}">Your cart is empty. <a th:href="@{/menu}">Pick something from the menu</a>.</p>
+<div class="panel" th:unless="${#lists.isEmpty(items)}">
+  <div class="d-flex flex-wrap align-items-center gap-2 border-bottom py-2" th:each="i : ${items}">
+    <div class="me-auto"><strong th:text="${i.food.name}"></strong><br><small th:text="'₹' + ${i.food.price} + ' each'"></small>
+      <span class="badge text-bg-danger" th:unless="${i.food.available}">Sold out</span></div>
+    <form th:action="@{/cart/update}" method="post" class="d-flex gap-2">
+      <input type="hidden" name="id" th:value="${i.id}">
+      <input type="number" name="quantity" th:value="${i.quantity}" min="1" max="20" class="form-control" style="width:5rem" aria-label="Quantity" onchange="this.form.requestSubmit()">
+      <button class="btn btn-outline-secondary">Update</button>
+    </form>
+    <form th:action="@{/cart/update}" method="post"><input type="hidden" name="id" th:value="${i.id}"><input type="hidden" name="quantity" value="0"><button class="btn btn-outline-danger">Remove</button></form>
+    <strong th:text="'₹' + ${i.subtotal}"></strong>
+  </div>
+  <div class="d-flex justify-content-between align-items-center pt-3">
+    <span class="price" th:text="'Total: ₹' + ${total}"></span>
+    <form th:action="@{/orders/place}" method="post" data-confirm="Place this order?"><button class="btn btn-primary btn-lg">Place order</button></form>
+  </div>
+</div>
+</main>
+</body>
+</html>
